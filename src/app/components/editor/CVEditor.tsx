@@ -14,7 +14,7 @@ import { SaveVersionDialog } from './SaveVersionDialog';
 import { emptyItems } from '../../cv/defaultCV';
 import { findIcon } from '../../cv/iconCatalog';
 import { avatarOf } from '../../cv/format';
-import { fmt, useI18n } from '../../i18n';
+import { fmt, phoneExample, useI18n } from '../../i18n';
 import type { AvatarMode, CVData, ListKey, Profile } from '../../cv/types';
 import type { Finding } from '../../cv/atsCheck';
 
@@ -45,6 +45,9 @@ const microLabel = 'font-mono text-[11px] font-normal uppercase tracking-[0.14em
 const hintClass = 'text-[12px] leading-snug text-ink-soft';
 
 /** Label + control + hint, wired together with ids so screen readers announce all three. */
+/** Editor tabs: 44px to touch on phones, the compact 36px from sm. */
+const tabClass = 'h-11 text-[13px] sm:h-9 sm:text-xs';
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactElement<Record<string, unknown>> }) {
   const id = useId();
   const hintId = `${id}-hint`;
@@ -98,7 +101,7 @@ const cardClass = 'min-w-0 space-y-3 border-b border-rule pb-5';
 export function CVEditor({
   open, onOpenChange, cv, update, tab, onTabChange: setTab, onImportPdf, versionName, onRenameVersion, onSaveVersion,
 }: CVEditorProps) {
-  const { m } = useI18n();
+  const { m, locale } = useI18n();
   const e = m.editor;
   const photoRef = useRef<HTMLInputElement>(null);
   // Raw text keeps trailing commas/new lines while typing; the parsed list is saved on every keystroke.
@@ -161,10 +164,10 @@ export function CVEditor({
         <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="flex-1 min-h-0 gap-0">
           <div className="px-5 pt-3">
             <TabsList className="w-full">
-              <TabsTrigger value="profile" className="text-xs">{e.tabs.profile}</TabsTrigger>
-              <TabsTrigger value="skills" className="text-xs">{e.tabs.skills}</TabsTrigger>
-              <TabsTrigger value="experience" className="text-xs">{e.tabs.experience}</TabsTrigger>
-              <TabsTrigger value="more" className="text-xs">{e.tabs.more}</TabsTrigger>
+              <TabsTrigger value="profile" className={tabClass}>{e.tabs.profile}</TabsTrigger>
+              <TabsTrigger value="skills" className={tabClass}>{e.tabs.skills}</TabsTrigger>
+              <TabsTrigger value="experience" className={tabClass}>{e.tabs.experience}</TabsTrigger>
+              <TabsTrigger value="more" className={tabClass}>{e.tabs.more}</TabsTrigger>
             </TabsList>
           </div>
 
@@ -245,14 +248,14 @@ export function CVEditor({
               </Field>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label={e.email}>
-                  <Input type="email" autoComplete="email" value={cv.profile.email} onChange={(ev) => setProfile('email', ev.target.value)} />
+                  <Input type="email" autoComplete="email" value={cv.profile.email} placeholder={e.emailExample} onChange={(ev) => setProfile('email', ev.target.value)} />
                 </Field>
                 <Field label={e.phone}>
-                  <Input type="tel" autoComplete="tel" value={cv.profile.phone} placeholder="+33 6 12 34 56 78" onChange={(ev) => setProfile('phone', ev.target.value)} />
+                  <Input type="tel" autoComplete="tel" value={cv.profile.phone} placeholder={phoneExample[locale]} onChange={(ev) => setProfile('phone', ev.target.value)} />
                 </Field>
               </div>
-              <Field label={e.location} hint={e.locationHint}>
-                <Input autoComplete="address-level2" value={cv.profile.location} onChange={(ev) => setProfile('location', ev.target.value)} />
+              <Field label={e.location}>
+                <Input autoComplete="address-level2" value={cv.profile.location} placeholder={e.locationExample} onChange={(ev) => setProfile('location', ev.target.value)} />
               </Field>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label={e.linkedin}>
@@ -439,7 +442,7 @@ export function CVEditor({
           </div>
         </Tabs>
 
-        <div className="flex gap-2 border-t border-rule px-5 py-3">
+        <div className="grid gap-2 border-t border-rule px-5 py-3 min-[380px]:flex">
           <SaveVersionDialog
             onSave={(name) => {
               onSaveVersion(name);
@@ -447,7 +450,7 @@ export function CVEditor({
               toast.success(m.library.versionSaved);
             }}
           />
-          <Button variant="outline" size="sm" className="h-10 flex-1 gap-1.5 rounded-sm text-xs sm:h-8" onClick={onImportPdf}>
+          <Button variant="outline" size="sm" className="h-11 flex-1 gap-1.5 rounded-sm text-xs sm:h-8" onClick={onImportPdf}>
             <FileText size={20} aria-hidden="true" /> {m.library.importPdf}
           </Button>
         </div>

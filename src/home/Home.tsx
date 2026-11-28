@@ -1,28 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, EyeOff, FileUp, Files, Link2, Lock, Monitor, Share2, Sparkles, UserRound, Users, X } from 'lucide-react';
 import { SiteHeader } from '../app/components/SiteHeader';
 import { SiteFooter } from '../app/components/SiteFooter';
 import { useI18n } from '../app/i18n';
 import { useReveal } from '../app/hooks/useReveal';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../app/components/ui/tabs';
 import { CVGallery } from './CVGallery';
 import { Press } from './press/Press';
 
 const APP = 'app/';
-const label = 'font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft';
 const primaryBtn = 'nudge inline-flex h-12 items-center gap-3 rounded-sm bg-ink px-5 text-[15px] font-medium text-paper hover:opacity-90';
 const textLink = 'inline-flex items-center gap-1.5 text-[15px] text-ink underline decoration-1 underline-offset-[6px] hover:decoration-2';
 const h2 = 'font-title text-3xl font-normal tracking-[-0.02em] md:text-5xl';
 
-function Chapter({ id, title, n, children, wide }: { id: string; title: string; n: number; children: React.ReactNode; wide?: React.ReactNode }) {
-  const { m } = useI18n();
+function Chapter({ id, title, children, wide }: { id: string; title: string; children: React.ReactNode; wide?: React.ReactNode }) {
   const ref = useReveal<HTMLElement>(0.12);
   return (
     <section ref={ref} aria-labelledby={id} className="reveal border-t border-ink">
       <div className={`mx-auto max-w-6xl xl:max-w-none xl:px-12 px-4 sm:px-8 ${wide ? 'pt-16 pb-6 md:pt-24 md:pb-8' : 'py-16 md:py-24'}`}>
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 id={id} className={`${h2} min-w-0 hyphens-auto [overflow-wrap:anywhere]`}>{title}</h2>
-          <p className={`${label} shrink-0`} aria-hidden="true">{m.home.chapter} {n}</p>
-        </div>
+        <h2 id={id} className={`${h2} min-w-0 hyphens-auto [overflow-wrap:anywhere]`}>{title}</h2>
         {children}
       </div>
       {/* Edge-to-edge content, e.g. the example CV gallery */}
@@ -90,61 +86,31 @@ function FlowDiagram({ mode }: { mode: Mode }) {
   );
 }
 
-/** Private and Share link as two tabs; the diagram below shows how the chosen one works. Private first. */
+/** Private and Share link as a segmented switch; the diagram under it shows how the chosen one works. Private first. */
 function PrivacyTabs() {
   const { m } = useI18n();
   const h = m.home;
-  const hx = m.homeX;
   const [mode, setMode] = useState<Mode>('private');
-  const refs = useRef<Record<Mode, HTMLButtonElement | null>>({ private: null, link: null });
-  const tabs: { id: Mode; icon: typeof Lock; title: string; body: string }[] = [
-    { id: 'private', icon: Lock, title: h.privateT, body: h.privateB },
-    { id: 'link', icon: Link2, title: h.linkT, body: h.linkB },
+  const tabs: { id: Mode; icon: typeof Lock; title: string }[] = [
+    { id: 'private', icon: Lock, title: h.privateT },
+    { id: 'link', icon: Link2, title: h.linkT },
   ];
-  const onKey = (e: React.KeyboardEvent) => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-    e.preventDefault();
-    const next: Mode = e.key === 'Home' ? 'private' : e.key === 'End' ? 'link' : mode === 'private' ? 'link' : 'private';
-    setMode(next);
-    refs.current[next]?.focus();
-  };
   return (
-    <>
-      <div role="tablist" aria-label={h.privacyTitle} onKeyDown={onKey} className="mt-12 grid gap-px border border-rule bg-rule md:grid-cols-2">
-        {tabs.map(({ id, icon: Icon, title, body }) => {
-          const on = mode === id;
-          return (
-            <button
-              key={id}
-              ref={(el) => {
-                refs.current[id] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`privacy-tab-${id}`}
-              aria-selected={on}
-              aria-controls="privacy-panel"
-              tabIndex={on ? 0 : -1}
-              onClick={() => setMode(id)}
-              className={`group relative bg-paper p-6 text-left md:p-10 ${on ? 'z-10 ring-2 ring-inset ring-ink' : 'hover:bg-panel'}`}
-            >
-              <span className="flex items-center justify-between gap-4">
-                <Icon size={20} aria-hidden="true" />
-                <span className={`font-mono text-[11px] uppercase tracking-[0.14em] ${on ? 'text-ink' : 'text-ink-soft'}`}>
-                  {on ? <span className="hl">{hx.shownBelow}</span> : hx.showMe}
-                </span>
-              </span>
-              <span className="mt-8 block font-title text-4xl font-normal tracking-[-0.02em] md:text-6xl">{title}</span>
-              <span className="mt-4 block max-w-[36ch] font-body text-lg leading-snug text-ink-soft">{body}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div id="privacy-panel" role="tabpanel" aria-labelledby={`privacy-tab-${mode}`} className="mt-16">
-        <h3 className={label}>{mode === 'link' ? hx.linkTitle : hx.privTitle}</h3>
-        <FlowDiagram mode={mode} />
-      </div>
-    </>
+    <Tabs value={mode} onValueChange={(v) => setMode(v as Mode)} className="mt-12 gap-0">
+      <TabsList aria-label={h.privacyTitle} className="w-full sm:w-fit">
+        {tabs.map(({ id, icon: Icon, title }) => (
+          <TabsTrigger key={id} value={id} className="h-12 px-6 text-[15px]">
+            <Icon size={20} aria-hidden="true" />
+            {title}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {tabs.map(({ id }) => (
+        <TabsContent key={id} value={id}>
+          <FlowDiagram mode={id} />
+        </TabsContent>
+      ))}
+    </Tabs>
   );
 }
 
@@ -204,7 +170,7 @@ export function Home() {
           </div>
         </section>
 
-        <Chapter id="how" title={h.howTitle} n={1}>
+        <Chapter id="how" title={h.howTitle}>
           <ol className="mt-12 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
             {steps.map(({ icon: Icon, title, body }, i) => (
               <li key={title} className="flex flex-col bg-paper p-6 md:p-8">
@@ -226,14 +192,14 @@ export function Home() {
           </p>
         </Chapter>
 
-        <Chapter id="privacy" title={h.privacyTitle} n={2}>
+        <Chapter id="privacy" title={h.privacyTitle}>
           <PrivacyTabs />
         </Chapter>
 
         <Chapter
           id="people"
           title={m.homeX.peopleTitle}
-          n={3}
+         
           wide={<CVGallery />}
         >
           <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -245,7 +211,7 @@ export function Home() {
           </div>
         </Chapter>
 
-        <Chapter id="faq" title={h.faqTitle} n={4}>
+        <Chapter id="faq" title={h.faqTitle}>
           <dl className="mt-12 border-t border-ink">
             {faq.map(([q, a]) => (
               <div key={q} className="grid gap-1 border-b border-rule py-5 sm:grid-cols-2 sm:gap-6">
@@ -263,7 +229,7 @@ export function Home() {
               <span className="hl">{h.closing}</span>
             </p>
             <a href={`${APP}?new=1`} className={`${primaryBtn} mt-10`}>
-              {h.closingCta}
+              {h.start}
               <ArrowRight size={20} aria-hidden="true" />
             </a>
           </div>

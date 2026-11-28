@@ -47,10 +47,32 @@ function initialLocale(): Locale {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && saved in locales) return saved as Locale;
   } catch {
-    // Storage unavailable: use the default.
+    // Storage unavailable: fall through to the browser's languages.
   }
-  return DEFAULT_LOCALE;
+  return browserLocale() ?? DEFAULT_LOCALE;
 }
+
+/** First visit: the first of the browser's preferred languages that the site speaks ("it-IT" → it). */
+function browserLocale(): Locale | null {
+  if (typeof navigator === 'undefined') return null;
+  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const tag of preferred) {
+    const base = tag?.toLowerCase().split('-')[0];
+    if (base && base in locales) return base as Locale;
+  }
+  return null;
+}
+
+/** An example phone number in the visitor's own format, used as a placeholder. */
+export const phoneExample: Record<Locale, string> = {
+  en: '+44 7700 900123',
+  it: '+39 345 123 4567',
+  fr: '+33 6 12 34 56 78',
+  es: '+34 612 34 56 78',
+  de: '+49 151 23456789',
+  pt: '+351 912 345 678',
+  nl: '+31 6 12345678',
+};
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);

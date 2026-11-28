@@ -188,7 +188,8 @@ export async function buildDesignedPdf(input: CVData, m: Messages, faces: TypeFa
     y += 25;
   }
   y += 4;
-  para(profile.headline || m.app.headlinePlaceholder, BODY, 14, { width: Math.min(textWidth, 380), lead: 1.2, x: tx });
+  // An empty job title stays empty: the on-screen placeholder never goes into the PDF.
+  if (profile.headline?.trim()) para(profile.headline, BODY, 14, { width: Math.min(textWidth, 380), lead: 1.2, x: tx });
   y += 6;
   // Contacts: icon + text, flowing like the page, wrapping inside the text column.
   {

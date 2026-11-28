@@ -55,7 +55,7 @@ export function Closing({ root }: { root: string }) {
           <span className="hl">{m.home.closing}</span>
         </p>
         <a href={`${root}app/?new=1`} className={`${primaryBtn} mt-10`}>
-          {m.home.closingCta}
+          {m.home.start}
           <ArrowRight size={20} aria-hidden="true" />
         </a>
       </div>

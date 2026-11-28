@@ -88,11 +88,16 @@ PDF embeds the same title and text fonts.
 - **CV page bars:** row 1 is the site (wordmark, My CVs, language, Example CVs). Row 2 is the CV menu, in two
   blocks: one bordered edit block (Edit CV, Recruiter check, Fonts, Background, Delete), each an icon with a name,
   then who gets it (Share as an outline button, Download as the one filled button). Delete asks for confirmation
-  first. On a shared or example CV the edit block keeps only Fonts and Background. Names show from `md`; on phones
-  Edit and Download keep a short label ("Edit", "PDF"), the rest are icons with names for screen readers.
+  first. On a shared or example CV the edit block keeps only Fonts and Background. Names show from `md`.
+  On phones the edit block keeps Edit, the score with a short name ("Check"), Fonts and Appearance (icons with
+  names for screen readers); Delete moves into My CVs; Share and Download PDF sit in a bar fixed to the bottom of
+  the screen, in thumb reach, both with their names written out. Below 380px the "Example CVs" link leaves row 1.
   Buttons are 44px tall on phones, 36px from `md`.
 - **Site header on phones:** below `md` the links sit behind a Menu button (a disclosure panel, not a
-  popover): Open my CV first, then Why and Example CVs. The footer opens with a short CV of its maker. Below `sm` the reading controls move into the panel.
+  popover): the main action first, then Why and Example CVs.
+- **One name for starting:** every button into the tool says "Start writing" (with an arrow) and opens a blank CV.
+  The header's button says "Open my CV" instead, and opens the last CV, only when this browser holds a CV with a
+  name or a role (`hasWrittenCV`). The footer opens with a short CV of its maker. Below `sm` the reading controls move into the panel.
 - **Recruiter check on the page:** the black frame shows only while "Recruiter check" is on in the CV menu.
   "See the full check" opens every tip under it, each with the points it adds. The editor holds only the CV's content.
 - **Recruiter check score:** every criterion earns points and they add up to exactly 100 (`src/app/cv/atsCheck.ts`):
@@ -111,7 +116,12 @@ PDF embeds the same title and text fonts.
 - **Editor sheet:** same paper as the page with a hairline edge; an ink header band is what marks it as the tool,
   not part of the CV. It opens from the left. Inside, it speaks like the page: mono micro labels, an ink rule over each section,
   hairlines between entries (no cards). Fields are sharp, on `panel`, with italic placeholders so an example
-  never reads as a value. The footer has Save as a new version and Import from PDF.
+  never reads as a value. Fields with a format (email, phone, place, LinkedIn, website) show an
+  example in it, in the visitor's language; hints under a field are kept for advice. Tabs and footer buttons
+  are 44px on phones. The footer has Save as a new version and Import from PDF, stacked below 380px.
+- **Empty name and job title:** the page shows "Your Name" / "Your Job Title" in soft ink (the title in
+  italics) so they read as placeholders; the PDF leaves an empty job title out, and the footer drops "©"
+  until there is a name.
 - **First visit:** the CV page opens the editor. The score mark shows 0 until something is written.
 - **Errors in words:** ink text after a `signal` dot (signal text alone is only 3.3:1 on paper). A failed
   load says so; it never shows as an empty list.
@@ -130,10 +140,9 @@ Motion is allowed only where it helps reading, and it never hides content for lo
 - **Count-up on scores:** score numbers count up once (`useCountUp`), about 0.7–1.1s.
 - **Small details:** the highlighter stroke draws in, score bars grow, arrows nudge 2–3px on hover,
   a black dot travels the privacy diagram (to "Saved here" for Private, along the whole link for
-  Share link), the hero caret blinks, switches slide.
-- **Example CV gallery (homepage):** two rows of example CVs drift slowly in opposite directions (90s per
-  loop). They stop on hover, on keyboard focus and with the Pause button (WCAG 2.2.2). With keyboard focus
-  a row becomes the still, scrollable row and the focused card scrolls into view.
+  Share link; a segmented switch above it picks which one, with no card or label around it), the hero caret blinks, switches slide.
+- **Example CV gallery (homepage):** it does not move. Six example CVs, two per level, stand in a grid
+  (three on phones), with a link to all of them on /people/.
 - **Hero desk:** an isometric desk from 1984 drawn with the Anatomy kit (`scripts/desk-hero/build.mjs`, run
   `npm run hero` after a change; it writes `src/home/desk/deskFigure.ts`). A computer, keyboard, mouse on its
   pad and a printer, nothing else on the desk. The keyboard types a CV onto the screen (people from pre-euro banknotes: Curie, Gauss,
@@ -162,8 +171,7 @@ Motion is allowed only where it helps reading, and it never hides content for lo
 - **Accents in motion:** only ink (black) and the highlight yellow move or animate; signal orange is kept
   for static error marks.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, all of it is off. Sections, highlights and bars
-  are shown at once, numbers show their final value, nothing loops, and the gallery is a still row
-  you can scroll.
+  are shown at once, numbers show their final value and nothing loops.
 
 No page transitions, parallax, scroll-jacking or motion that carries meaning on its own.
 

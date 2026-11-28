@@ -39,7 +39,7 @@ const hadSavedCV = hasSavedCV();
 
 // CV menu buttons: icon, with a label from md up; 44px on phones. Pressed = ink fill (the shared button states).
 const toolBtn =
-  'inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm px-2 text-[13px] text-ink hover:bg-zinc-100 disabled:opacity-60 aria-pressed:bg-ink aria-pressed:text-paper md:h-9 md:min-w-9';
+  'inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm px-2 text-[13px] text-ink hover:bg-zinc-100 disabled:opacity-60 aria-pressed:bg-ink aria-pressed:text-paper max-[379px]:gap-1.5 max-[379px]:px-1.5 md:h-9 md:min-w-9';
 const toolLabel = 'hidden whitespace-nowrap md:inline';
 
 export default function App() {
@@ -265,7 +265,7 @@ function CVPage() {
       >
         {m.app.skipToContent}
       </a>
-      <Toaster className="print:hidden" toastOptions={{ className: 'rounded-sm border-ink bg-paper text-ink' }} />
+      <Toaster className="print:hidden" mobileOffset={{ bottom: 'calc(4.5rem + env(safe-area-inset-bottom))' }} toastOptions={{ className: 'rounded-sm border-ink bg-paper text-ink' }} />
 
       <style>{`
         @media print {
@@ -277,7 +277,7 @@ function CVPage() {
       {/* ATS-friendly single-column version, shown only when printing / saving as PDF */}
       <PrintCV cv={cv} />
 
-      <div className={`print:hidden ${editing ? 'lg:pl-[480px]' : ''}`}>
+      <div className={`print:hidden pb-[calc(3.75rem+env(safe-area-inset-bottom))] md:pb-0 ${editing ? 'lg:pl-[480px]' : ''}`}>
         <header className="sticky top-0 z-40 w-full border-b border-rule bg-paper">
           {/* Row 1: the site. Row 2: everything you can do with this CV. */}
           <nav aria-label={m.app.home} className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-3 sm:px-6">
@@ -296,12 +296,13 @@ function CVPage() {
                     toast.success(m.library.created);
                   }}
                   onImportPdf={() => pdfRef.current?.click()}
+                  onDelete={() => setDeleteOpen(true)}
                 />
               )}
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <LanguageSwitcher />
-              <a href="../people/" className="inline-flex h-11 shrink-0 items-center rounded-sm px-2 text-[13px] text-ink hover:bg-zinc-100 md:h-9">
+              <a href="../people/" className="inline-flex h-11 shrink-0 items-center rounded-sm px-2 text-[13px] text-ink hover:bg-zinc-100 max-[379px]:hidden md:h-9">
                 {m.directory.nav}
               </a>
             </div>
@@ -326,6 +327,7 @@ function CVPage() {
                       className={toolBtn}
                     >
                       <ScoreMark score={atsScore} onInk={checkOpen} />
+                      <span className="whitespace-nowrap md:hidden">{m.app.checkShort}</span>
                       <span className={toolLabel}>{m.atsCard.title}</span>
                     </button>
                   </>
@@ -333,23 +335,24 @@ function CVPage() {
                 <TypeSwitcher label={m.app.fonts} />
                 <PaperControls label={m.app.appearance} />
                 {!sharedCV && (
-                  <button type="button" onClick={() => setDeleteOpen(true)} aria-label={m.library.delete} title={m.library.delete} className={toolBtn}>
+                  <button type="button" onClick={() => setDeleteOpen(true)} aria-label={m.library.delete} title={m.library.delete} className={`${toolBtn} max-md:hidden`}>
                     <Trash2 size={20} aria-hidden="true" />
                     <span className={toolLabel}>{m.app.remove}</span>
                   </button>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              {/* Who gets it. On phones a bar at the bottom of the screen, in thumb reach, with both names written out. */}
+              <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-ink bg-paper px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:static md:z-auto md:flex-wrap md:border-0 md:bg-transparent md:p-0">
                 <button
                   type="button"
                   onClick={() => setShareOpen(true)}
                   aria-label={m.app.share}
-                  className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-sm border border-ink px-3 text-[13px] text-ink hover:bg-ink hover:text-paper md:h-9"
+                  className="inline-flex h-11 min-w-11 flex-1 items-center justify-center gap-2 rounded-sm border border-ink px-3 text-[13px] text-ink hover:bg-ink hover:text-paper md:h-9 md:flex-none"
                 >
                   <Share2 size={20} aria-hidden="true" />
-                  <span className={toolLabel} aria-hidden="true">{m.app.share}</span>
+                  <span className="whitespace-nowrap" aria-hidden="true">{m.app.share}</span>
                 </button>
-                <DownloadMenu cv={cv} compact={editing} onDownloaded={() => beyondNoteWanted() && setBeyondOpen(true)} />
+                <DownloadMenu cv={cv} compact={editing} className="flex-1 md:flex-none" onDownloaded={() => beyondNoteWanted() && setBeyondOpen(true)} />
               </div>
             </div>
           </div>
@@ -414,9 +417,9 @@ function CVPage() {
               />
             )}
             <div className={`min-w-0 ${avatar === 'none' ? 'sm:col-span-2' : ''}`}>
-                <h1 className="font-title text-[clamp(2rem,4.6vw,3.25rem)] hyphens-auto [overflow-wrap:anywhere] font-normal leading-[0.92] tracking-[-0.035em]">{name}</h1>
+                <h1 className={`font-title text-[clamp(2rem,4.6vw,3.25rem)] hyphens-auto [overflow-wrap:anywhere] font-normal leading-[0.92] tracking-[-0.035em] ${profile.name ? '' : 'text-ink-soft'}`}>{name}</h1>
                 {/* The job title is set in the text face, not the title face: a second voice that can run long and still read. */}
-                <p className="mt-2 max-w-[36ch] text-balance font-body text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.2] tracking-[-0.01em] text-ink">{headline}</p>
+                <p className={`mt-2 max-w-[36ch] text-balance font-body text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.2] tracking-[-0.01em] ${profile.headline ? 'text-ink' : 'italic text-ink-soft'}`}>{headline}</p>
             <address className="mt-4 not-italic">
               <ul className="flex flex-wrap gap-x-5 gap-y-1.5 font-sans text-[14px] text-ink-soft">
                 {contacts.map(({ icon: Icon, kind, label, href }) => {
@@ -561,7 +564,7 @@ function CVPage() {
         <footer className="border-t border-ink">
           <div className="mx-auto flex max-w-4xl flex-col justify-between gap-4 px-4 py-10 text-sm text-ink-soft sm:flex-row sm:items-center sm:px-6">
             <Wordmark href="../" />
-            <p>© {new Date().getFullYear()} {name}</p>
+            {profile.name && <p>© {new Date().getFullYear()} {profile.name}</p>}
             {profile.email && (
               <a href={`mailto:${profile.email}`} className="rounded-sm underline underline-offset-4 hover:text-ink">{m.app.contact}</a>
             )}
