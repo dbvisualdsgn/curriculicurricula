@@ -417,9 +417,9 @@ function CVPage() {
               />
             )}
             <div className={`min-w-0 ${avatar === 'none' ? 'sm:col-span-2' : ''}`}>
-                <h1 className="font-title text-[clamp(2rem,4.6vw,3.25rem)] hyphens-auto [overflow-wrap:anywhere] font-normal leading-[0.92] tracking-[-0.035em]">{name}</h1>
+                <h1 className={`font-title text-[clamp(2rem,4.6vw,3.25rem)] hyphens-auto [overflow-wrap:anywhere] font-normal leading-[0.92] tracking-[-0.035em] ${profile.name ? '' : 'text-ink-soft'}`}>{name}</h1>
                 {/* The job title is set in the text face, not the title face: a second voice that can run long and still read. */}
-                <p className="mt-2 max-w-[36ch] text-balance font-body text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.2] tracking-[-0.01em] text-ink">{headline}</p>
+                <p className={`mt-2 max-w-[36ch] text-balance font-body text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.2] tracking-[-0.01em] ${profile.headline ? 'text-ink' : 'italic text-ink-soft'}`}>{headline}</p>
             <address className="mt-4 not-italic">
               <ul className="flex flex-wrap gap-x-5 gap-y-1.5 font-sans text-[14px] text-ink-soft">
                 {contacts.map(({ icon: Icon, kind, label, href }) => {
@@ -564,7 +564,7 @@ function CVPage() {
         <footer className="border-t border-ink">
           <div className="mx-auto flex max-w-4xl flex-col justify-between gap-4 px-4 py-10 text-sm text-ink-soft sm:flex-row sm:items-center sm:px-6">
             <Wordmark href="../" />
-            <p>© {new Date().getFullYear()} {name}</p>
+            {profile.name && <p>© {new Date().getFullYear()} {profile.name}</p>}
             {profile.email && (
               <a href={`mailto:${profile.email}`} className="rounded-sm underline underline-offset-4 hover:text-ink">{m.app.contact}</a>
             )}

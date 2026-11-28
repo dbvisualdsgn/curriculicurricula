@@ -21,7 +21,7 @@ export function SaveVersionDialog({ onSave }: { onSave: (name: string) => void }
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="h-10 flex-1 gap-1.5 rounded-sm text-xs sm:h-8">
+        <Button variant="outline" size="sm" className="h-11 flex-1 gap-1.5 rounded-sm text-xs sm:h-8">
           <CopyPlus size={20} aria-hidden="true" /> {l.saveVersion}
         </Button>
       </DialogTrigger>

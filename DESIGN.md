@@ -116,7 +116,12 @@ PDF embeds the same title and text fonts.
 - **Editor sheet:** same paper as the page with a hairline edge; an ink header band is what marks it as the tool,
   not part of the CV. It opens from the left. Inside, it speaks like the page: mono micro labels, an ink rule over each section,
   hairlines between entries (no cards). Fields are sharp, on `panel`, with italic placeholders so an example
-  never reads as a value. The footer has Save as a new version and Import from PDF.
+  never reads as a value. Fields with a format (email, phone, place, LinkedIn, website) show an
+  example in it, in the visitor's language; hints under a field are kept for advice. Tabs and footer buttons
+  are 44px on phones. The footer has Save as a new version and Import from PDF, stacked below 380px.
+- **Empty name and job title:** the page shows "Your Name" / "Your Job Title" in soft ink (the title in
+  italics) so they read as placeholders; the PDF leaves an empty job title out, and the footer drops "©"
+  until there is a name.
 - **First visit:** the CV page opens the editor. The score mark shows 0 until something is written.
 - **Errors in words:** ink text after a `signal` dot (signal text alone is only 3.3:1 on paper). A failed
   load says so; it never shows as an empty list.
