@@ -14,7 +14,7 @@ import { SaveVersionDialog } from './SaveVersionDialog';
 import { emptyItems } from '../../cv/defaultCV';
 import { findIcon } from '../../cv/iconCatalog';
 import { avatarOf } from '../../cv/format';
-import { fmt, useI18n } from '../../i18n';
+import { fmt, phoneExample, useI18n } from '../../i18n';
 import type { AvatarMode, CVData, ListKey, Profile } from '../../cv/types';
 import type { Finding } from '../../cv/atsCheck';
 
@@ -98,7 +98,7 @@ const cardClass = 'min-w-0 space-y-3 border-b border-rule pb-5';
 export function CVEditor({
   open, onOpenChange, cv, update, tab, onTabChange: setTab, onImportPdf, versionName, onRenameVersion, onSaveVersion,
 }: CVEditorProps) {
-  const { m } = useI18n();
+  const { m, locale } = useI18n();
   const e = m.editor;
   const photoRef = useRef<HTMLInputElement>(null);
   // Raw text keeps trailing commas/new lines while typing; the parsed list is saved on every keystroke.
@@ -248,7 +248,7 @@ export function CVEditor({
                   <Input type="email" autoComplete="email" value={cv.profile.email} onChange={(ev) => setProfile('email', ev.target.value)} />
                 </Field>
                 <Field label={e.phone}>
-                  <Input type="tel" autoComplete="tel" value={cv.profile.phone} placeholder="+33 6 12 34 56 78" onChange={(ev) => setProfile('phone', ev.target.value)} />
+                  <Input type="tel" autoComplete="tel" value={cv.profile.phone} placeholder={phoneExample[locale]} onChange={(ev) => setProfile('phone', ev.target.value)} />
                 </Field>
               </div>
               <Field label={e.location} hint={e.locationHint}>
