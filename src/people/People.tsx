@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Info, Plus, Search, X } from 'lucide-react';
+import { ArrowRight, Info, Search, X } from 'lucide-react';
 import { SiteHeader } from '../app/components/SiteHeader';
 import { CVCard } from '../app/components/CVCard';
 import { SiteFooter } from '../app/components/SiteFooter';
@@ -26,7 +26,7 @@ function Pills<T extends string>({ title, all, values, labelOf, active, onChange
         return (
           <button key={v} type="button" aria-pressed={on} onClick={() => onChange(on ? null : v)} className={pill(on)}>
             {labelOf(v)}
-            {on ? <X size={20} aria-hidden="true" /> : <Plus size={20} aria-hidden="true" className="transition-transform group-hover:rotate-90 motion-reduce:transition-none" />}
+            {on && <X size={20} aria-hidden="true" />}
           </button>
         );
       })}
@@ -69,8 +69,7 @@ export function People() {
       <main id="main" tabIndex={-1} className="mx-auto max-w-6xl xl:max-w-none xl:px-12 px-4 pb-24 pt-14 focus:outline-none sm:px-8 md:pt-20">
         <div ref={titleRef} className="reveal flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className={label}>{fmt(d.count, { count: people.length })}</p>
-            <h1 className="mt-4 font-title text-[clamp(2.25rem,8vw,6rem)] hyphens-auto [overflow-wrap:anywhere] font-normal leading-[0.92] tracking-[-0.035em]">
+            <h1 className="font-title text-[clamp(2.25rem,8vw,6rem)] hyphens-auto [overflow-wrap:anywhere] font-normal leading-[0.92] tracking-[-0.035em]">
               <span className="hl">{d.title}</span>
             </h1>
             <p className="mt-6 max-w-[40ch] font-body text-xl text-ink-soft">{d.intro}</p>

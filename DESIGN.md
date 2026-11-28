@@ -135,10 +135,9 @@ Motion is allowed only where it helps reading, and it never hides content for lo
 - **Count-up on scores:** score numbers count up once (`useCountUp`), about 0.7–1.1s.
 - **Small details:** the highlighter stroke draws in, score bars grow, arrows nudge 2–3px on hover,
   a black dot travels the privacy diagram (to "Saved here" for Private, along the whole link for
-  Share link), the hero caret blinks, switches slide.
-- **Example CV gallery (homepage):** two rows of example CVs drift slowly in opposite directions (90s per
-  loop). They stop on hover, on keyboard focus and with the Pause button (WCAG 2.2.2). With keyboard focus
-  a row becomes the still, scrollable row and the focused card scrolls into view.
+  Share link; a segmented switch above it picks which one, with no card or label around it), the hero caret blinks, switches slide.
+- **Example CV gallery (homepage):** it does not move. Six example CVs, two per level, stand in a grid
+  (three on phones), with a link to all of them on /people/.
 - **Hero desk:** an isometric desk from 1984 drawn with the Anatomy kit (`scripts/desk-hero/build.mjs`, run
   `npm run hero` after a change; it writes `src/home/desk/deskFigure.ts`). A computer, keyboard, mouse on its
   pad and a printer, nothing else on the desk. The keyboard types a CV onto the screen (people from pre-euro banknotes: Curie, Gauss,
@@ -167,8 +166,7 @@ Motion is allowed only where it helps reading, and it never hides content for lo
 - **Accents in motion:** only ink (black) and the highlight yellow move or animate; signal orange is kept
   for static error marks.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, all of it is off. Sections, highlights and bars
-  are shown at once, numbers show their final value, nothing loops, and the gallery is a still row
-  you can scroll.
+  are shown at once, numbers show their final value and nothing loops.
 
 No page transitions, parallax, scroll-jacking or motion that carries meaning on its own.
 
