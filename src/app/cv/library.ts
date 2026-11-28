@@ -34,6 +34,21 @@ function read(key: string) {
 /** True when this browser already holds at least one CV the person wrote. */
 export const hasSavedCV = () => read(KEY) !== null || read(LEGACY_KEY) !== null;
 
+/** True when a CV in this browser has something in it (a name or a role). Opening the app once is not enough:
+ *  the site's main button says "Open my CV" only to someone who has a CV to open, and "Start writing" otherwise. */
+export function hasWrittenCV() {
+  try {
+    const raw = read(KEY);
+    if (raw) {
+      const items = (JSON.parse(raw) as Library).items ?? [];
+      return items.some((it) => Boolean(it?.cv?.profile?.name?.trim() || it?.cv?.experience?.length));
+    }
+    return read(LEGACY_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 function load(): Library {
   try {
     const raw = read(KEY);

@@ -3,12 +3,16 @@ import { Menu, X } from 'lucide-react';
 import { ReadingControls } from './ReadingControls';
 import { Wordmark } from './Wordmark';
 import { useI18n } from '../i18n';
+import { hasWrittenCV } from '../cv/library';
 
 /** Header for the homepage, Why and the example CVs page. `root` is the relative path to the site root.
  *  Below md the links sit behind a Menu button, so "Open my CV" is always one tap away; below sm the
  *  reading controls move into that panel too, since the wordmark keeps its full width. */
 export function SiteHeader({ root, current }: { root: string; current?: 'home' | 'people' | 'why' }) {
   const { m } = useI18n();
+  // One action, named for where the visitor is: back to the CV they wrote, or a blank page to start one.
+  const [returning] = useState(hasWrittenCV);
+  const cta = returning ? { href: `${root}app/`, label: m.home.openCV } : { href: `${root}app/?new=1`, label: m.home.start };
   const [open, setOpen] = useState(false);
   const panelId = useId();
   useEffect(() => {
@@ -41,8 +45,8 @@ export function SiteHeader({ root, current }: { root: string; current?: 'home' |
               {l.label}
             </a>
           ))}
-          <a href={`${root}app/`} className="ml-1 hidden h-9 items-center gap-2 rounded-sm border border-ink px-3 text-sm hover:bg-ink hover:text-paper md:inline-flex">
-            {m.home.openCV}
+          <a href={cta.href} className="ml-1 hidden h-9 items-center gap-2 rounded-sm border border-ink px-3 text-sm hover:bg-ink hover:text-paper md:inline-flex">
+            {cta.label}
           </a>
           <button
             type="button"
@@ -59,8 +63,8 @@ export function SiteHeader({ root, current }: { root: string; current?: 'home' |
       <div id={panelId} hidden={!open} className="border-t border-rule md:hidden">
         <ul className="mx-auto max-w-6xl px-4 sm:px-8">
           <li className="border-b border-rule py-3">
-            <a href={`${root}app/`} className="inline-flex h-11 w-full items-center justify-center rounded-sm bg-ink px-4 text-[15px] font-medium text-paper hover:opacity-90">
-              {m.home.openCV}
+            <a href={cta.href} className="inline-flex h-11 w-full items-center justify-center rounded-sm bg-ink px-4 text-[15px] font-medium text-paper hover:opacity-90">
+              {cta.label}
             </a>
           </li>
           {links.map((l) => (

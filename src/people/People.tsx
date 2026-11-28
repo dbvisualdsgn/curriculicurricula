@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Info, Plus, Search, X } from 'lucide-react';
+import { ArrowRight, Info, Plus, Search, X } from 'lucide-react';
 import { SiteHeader } from '../app/components/SiteHeader';
 import { CVCard } from '../app/components/CVCard';
 import { SiteFooter } from '../app/components/SiteFooter';
@@ -77,7 +77,7 @@ export function People() {
           </div>
           <a href="../app/?new=1" className="nudge inline-flex h-12 items-center gap-3 rounded-sm bg-ink px-5 text-[15px] font-medium text-paper hover:opacity-90">
             {m.home.start}
-            <Plus size={20} aria-hidden="true" />
+            <ArrowRight size={20} aria-hidden="true" />
           </a>
         </div>
 

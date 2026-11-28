@@ -205,7 +205,6 @@ export const en = {
     q3: 'Is it free?',
     a3: 'Yes, completely.',
     closing: 'Everyone has one.',
-    closingCta: 'Make yours',
     footer: 'Your CV is a document. For everyone.',
     source: 'Source on GitHub',
     chapter: 'Chapter',

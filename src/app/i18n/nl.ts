@@ -206,7 +206,6 @@ export const nl: Messages = {
     q3: 'Is het gratis?',
     a3: 'Ja, helemaal.',
     closing: 'Iedereen heeft er een.',
-    closingCta: 'Maak de jouwe',
     footer: 'Een cv is een document. Voor iedereen.',
     source: 'Code op GitHub',
     chapter: 'Hoofdstuk',

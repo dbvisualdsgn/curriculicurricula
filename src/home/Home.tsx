@@ -263,7 +263,7 @@ export function Home() {
               <span className="hl">{h.closing}</span>
             </p>
             <a href={`${APP}?new=1`} className={`${primaryBtn} mt-10`}>
-              {h.closingCta}
+              {h.start}
               <ArrowRight size={20} aria-hidden="true" />
             </a>
           </div>

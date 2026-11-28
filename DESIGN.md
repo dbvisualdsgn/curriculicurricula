@@ -94,7 +94,10 @@ PDF embeds the same title and text fonts.
   the screen, in thumb reach, both with their names written out. Below 380px the "Example CVs" link leaves row 1.
   Buttons are 44px tall on phones, 36px from `md`.
 - **Site header on phones:** below `md` the links sit behind a Menu button (a disclosure panel, not a
-  popover): Open my CV first, then Why and Example CVs. The footer opens with a short CV of its maker. Below `sm` the reading controls move into the panel.
+  popover): the main action first, then Why and Example CVs.
+- **One name for starting:** every button into the tool says "Start writing" (with an arrow) and opens a blank CV.
+  The header's button says "Open my CV" instead, and opens the last CV, only when this browser holds a CV with a
+  name or a role (`hasWrittenCV`). The footer opens with a short CV of its maker. Below `sm` the reading controls move into the panel.
 - **Recruiter check on the page:** the black frame shows only while "Recruiter check" is on in the CV menu.
   "See the full check" opens every tip under it, each with the points it adds. The editor holds only the CV's content.
 - **Recruiter check score:** every criterion earns points and they add up to exactly 100 (`src/app/cv/atsCheck.ts`):

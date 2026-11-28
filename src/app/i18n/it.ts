@@ -206,7 +206,6 @@ export const it: Messages = {
     q3: 'È gratis?',
     a3: 'Sì, del tutto.',
     closing: 'Ognuno ha il suo.',
-    closingCta: 'Crea il tuo',
     footer: 'Il CV è un documento. Per tutti.',
     source: 'Codice su GitHub',
     chapter: 'Capitolo',
