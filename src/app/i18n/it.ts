@@ -10,6 +10,7 @@ export const it: Messages = {
     linkCopied: 'Link copiato negli appunti',
     edit: 'Modifica CV',
     editShort: 'Modifica',
+    checkShort: 'Verifica',
     menu: 'Menu',
     downloadPdf: 'Scarica PDF',
     downloadPdfShort: 'PDF',

@@ -88,8 +88,10 @@ PDF embeds the same title and text fonts.
 - **CV page bars:** row 1 is the site (wordmark, My CVs, language, Example CVs). Row 2 is the CV menu, in two
   blocks: one bordered edit block (Edit CV, Recruiter check, Fonts, Background, Delete), each an icon with a name,
   then who gets it (Share as an outline button, Download as the one filled button). Delete asks for confirmation
-  first. On a shared or example CV the edit block keeps only Fonts and Background. Names show from `md`; on phones
-  Edit and Download keep a short label ("Edit", "PDF"), the rest are icons with names for screen readers.
+  first. On a shared or example CV the edit block keeps only Fonts and Background. Names show from `md`.
+  On phones the edit block keeps Edit, the score with a short name ("Check"), Fonts and Appearance (icons with
+  names for screen readers); Delete moves into My CVs; Share and Download PDF sit in a bar fixed to the bottom of
+  the screen, in thumb reach, both with their names written out. Below 380px the "Example CVs" link leaves row 1.
   Buttons are 44px tall on phones, 36px from `md`.
 - **Site header on phones:** below `md` the links sit behind a Menu button (a disclosure panel, not a
   popover): Open my CV first, then Why and Example CVs. The footer opens with a short CV of its maker. Below `sm` the reading controls move into the panel.

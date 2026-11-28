@@ -10,6 +10,7 @@ export const es: Messages = {
     linkCopied: 'Enlace copiado al portapapeles',
     edit: 'Editar CV',
     editShort: 'Editar',
+    checkShort: 'Revisión',
     menu: 'Menú',
     downloadPdf: 'Descargar PDF',
     downloadPdfShort: 'PDF',

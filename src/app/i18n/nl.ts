@@ -10,6 +10,7 @@ export const nl: Messages = {
     linkCopied: 'Link gekopieerd naar klembord',
     edit: 'Cv bewerken',
     editShort: 'Bewerken',
+    checkShort: 'Check',
     menu: 'Menu',
     downloadPdf: 'PDF downloaden',
     downloadPdfShort: 'PDF',
